@@ -30,12 +30,14 @@ router.use(
 
 router.get("/", (req, res, next) => {
     const sql = `SELECT m.id_mod, m.nombre, m.descripcion_corta, m.likes, m.descargas,
-      m.id_categoria, m.id_juego,
+      m.id_categoria, m.id_juego, m.id_usuario,
       j.nombre AS nombre_juego,
+      u.nombre AS nombre_usuario,
       (SELECT i.ruta FROM imagen i WHERE i.id_mod = m.id_mod
        ORDER BY i.id_imagen LIMIT 1) AS imagen
     FROM mod_ m
-    JOIN juego j ON j.id_juego = m.id_juego`;
+    JOIN juego j ON j.id_juego = m.id_juego
+    JOIN usuario u ON u.id_usuario = m.id_usuario`;
 
     db.query(sql)
         .then(([mods]) => {
