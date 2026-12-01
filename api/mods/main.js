@@ -52,9 +52,10 @@ router.get("/", (req, res, next) => {
 router.get("/:id", (req, res) => {
   const { id } = req.params;
 
-  const sql = `SELECT m.*, u.nombre AS nombre_usuario
+  const sql = `SELECT m.*, u.nombre AS nombre_usuario, c.nombre AS nombre_categoria
     FROM mod_ m
     JOIN usuario u ON u.id_usuario = m.id_usuario
+    JOIN categoria c ON c.id_categoria = m.id_categoria
     WHERE m.id_mod = ?`;
 
   db.query(sql, [id])
