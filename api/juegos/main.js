@@ -52,6 +52,28 @@ router.get("/:id", (req, res, next) => {
     });
 });
 
+router.get("/:id/mods", (req, res) => {
+  const { id } = req.params;
+
+  const sql = `SELECT m.id_mod, m.nombre, m.descripcion_corta, m.likes, m.descargas,
+      m.id_categoria, m.id_juego, m.id_usuario,
+      j.nombre AS nombre_juego,
+        (SELECT i.ruta FROM imagen i WHERE i.id_mod = m.id_mod
+        ORDER BY i.id_imagen LIMIT 1) AS imagen
+      FROM mod_ m
+      JOIN juego j ON j.id_juego = m.id_juego
+      WHERE m.id_juego = ?`;
+
+  db.query(sql, [id])
+    .then(([mods]) => {
+      res.status(200).json({ mods });
+    })
+    .catch((error) => {
+      console.log(error);
+      res.status(500).json({ error });
+    });
+});
+
 
 router.post("/", verificarToken, soloAdmin, (req, res, next) => {
   const { nombre } = req.body;
