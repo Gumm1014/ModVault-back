@@ -2,13 +2,13 @@ const router = require("express").Router();
 const db = require("../../db/conexion");
 
 router.get("/", async (req, res) => {
-  const texto = (req.query.texto || "").trim();
+  const texto = req.query.texto || "";
 
   if (!texto) {
     return res.status(200).json({ juegos: [], mods: [] });
   }
 
-  const patron = `%${texto}%`;
+  const patron = `${texto}%`;
 
   try {
     const [juegos] = await db.query(
